@@ -1,0 +1,99 @@
+:root {
+    --main: #2563eb;
+    --green: #16a34a;
+    --red: #dc2626;
+    --bg: #d0d1d2;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: system-ui, Arial;
+    background: var(--bg);
+  }
+  
+  /* HEADER */
+  .header {
+    background: rgb(244, 243, 246);
+    text-align: center;
+    padding: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+  
+  .header img {
+    height: 50px;
+  }
+  
+  /* CONTAINER */
+  .container {
+    max-width: 600px;
+    margin: auto;
+    padding: 15px;
+  }
+  
+  /* CARD */
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  }
+  
+  /* INPUT */
+  input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+  
+  /* BUTTON */
+  button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .add-btn {
+    width: 100%;
+    background: var(--green);
+  }
+  
+  /* PRODUCT */
+  .product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .product h3 {
+    margin: 0;
+  }
+  
+  .price {
+    font-size: 14px;
+    color: #555;
+  }
+  
+  .count {
+    font-weight: bold;
+    margin-top: 4px;
+  }
+  
+  .actions button {
+    margin-left: 5px;
+  }
+  
+  .plus { background: var(--main); }
+  .minus { background: #f59e0b; }
+  .delete { background: var(--red); }
+  

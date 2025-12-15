@@ -1,124 +1,37 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sarpo Home ishchilari uchun sayt</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarpo Home Ombor</title>
 
-<style>
-body {
-    font-family: Arial;
-    background: #f2f2f2;
-    padding: 10px;
-}
-h1 {
-    text-align: center;
-}
-.card {
-    background: white;
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-}
-input {
-    width: 100%;
-    padding: 10px;
-    margin: 5px 0;
-}
-button {
-    padding: 10px;
-    border: none;
-    border-radius: 8px;
-    color: white;
-    cursor: pointer;
-}
-.add { background: green; width: 100%; }
-.plus { background: #0077ff; }
-.minus { background: red; }
-.product {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 5px;
-}
-</style>
+  <!-- CSS ulash -->
+  <link rel="stylesheet" href="./main.css">
 </head>
 
 <body>
 
-<h1>🧾 Sarpo Ombor</h1>
+  <!-- HEADER -->
+  <header class="header">
+    <img src="logo.png" alt="Sarpo Home">
+  </header>
 
-<div class="card">
-    <input id="name" placeholder="Mahsulot nomi">
-    <input id="price" type="number" placeholder="Narxi">
-    <input id="count" type="number" placeholder="Soni">
-    <button class="add" onclick="addProduct()">➕ Mahsulot qo‘shish</button>
-</div>
+  <div class="container">
 
-<div id="products"></div>
+    <!-- MAHSULOT QO‘SHISH -->
+    <div class="card">
+      <input id="name" placeholder="Mahsulot nomi">
+      <input id="price" type="number" placeholder="Narxi (so‘m)">
+      <input id="count" type="number" placeholder="Soni">
+      <button class="add-btn" onclick="addProduct()">➕ Mahsulot qo‘shish</button>
+    </div>
 
-<script>
-let products = JSON.parse(localStorage.getItem("products")) || [];
+    <!-- MAHSULOTLAR RO‘YXATI -->
+    <div id="list"></div>
 
-function save() {
-    localStorage.setItem("products", JSON.stringify(products));
-}
+  </div>
 
-function render() {
-    let div = document.getElementById("products");
-    div.innerHTML = "";
-
-    products.forEach((p, i) => {
-        div.innerHTML += `
-        <div class="card product">
-            <div>
-                <b>${p.name}</b><br>
-                💰 ${p.price} so‘m<br>
-                📦 Qoldi: ${p.count}
-            </div>
-            <div>
-                <button class="plus" onclick="plus(${i})">+</button>
-                <button class="minus" onclick="minus(${i})">−</button>
-            </div>
-        </div>`;
-    });
-}
-
-function addProduct() {
-    let name = document.getElementById("name").value;
-    let price = document.getElementById("price").value;
-    let count = document.getElementById("count").value;
-
-    if(!name || !price || !count) {
-        alert("Hamma joyni to‘ldiring");
-        return;
-    }
-
-    products.push({ name, price, count: Number(count) });
-    save();
-    render();
-
-    document.getElementById("name").value = "";
-    document.getElementById("price").value = "";
-    document.getElementById("count").value = "";
-}
-
-function plus(i) {
-    products[i].count++;
-    save();
-    render();
-}
-
-function minus(i) {
-    if(products[i].count > 0) {
-        products[i].count--;
-        save();
-        render();
-    }
-}
-
-render();
-</script>
-
+  <!-- JS ulash -->
+  <script src="./app.js"></script>
 </body>
 </html>
