@@ -1,99 +1,93 @@
 :root {
-    --main: #2563eb;
+    --blue: #2563eb;
     --green: #16a34a;
     --red: #dc2626;
-    --bg: #d0d1d2;
+    --bg: #f8fafc;
+    --card: #ffffff;
   }
   
-  * {
-    box-sizing: border-box;
-  }
-  
-  body {
-    margin: 0;
-    font-family: system-ui, Arial;
-    background: var(--bg);
-  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, Arial; background: var(--bg); color: #111; }
   
   /* HEADER */
   .header {
-    background: rgb(244, 243, 246);
-    text-align: center;
-    padding: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-  }
-  
-  .header img {
-    height: 50px;
-  }
-  
-  /* CONTAINER */
-  .container {
-    max-width: 600px;
-    margin: auto;
-    padding: 15px;
-  }
-  
-  /* CARD */
-  .card {
-    background: white;
-    border-radius: 14px;
-    padding: 15px;
-    margin-bottom: 15px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-  }
-  
-  /* INPUT */
-  input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-    font-size: 16px;
-  }
-  
-  /* BUTTON */
-  button {
-    border: none;
-    border-radius: 10px;
-    padding: 10px 14px;
+    background: var(--blue);
     color: white;
-    font-size: 16px;
-    cursor: pointer;
+    padding: 20px;
+    text-align: center;
   }
+  .header span { font-size: 14px; display:block; margin-top:4px; }
   
-  .add-btn {
-    width: 100%;
-    background: var(--green);
-  }
-  
-  /* PRODUCT */
-  .product {
+  /* NAVBAR */
+  .navbar {
+    margin-top: 15px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: center;
+    gap: 15px;
   }
-  
-  .product h3 {
-    margin: 0;
-  }
-  
-  .price {
-    font-size: 14px;
-    color: #555;
-  }
-  
-  .count {
+  .navbar button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 12px;
+    background: white;
+    color: var(--blue);
     font-weight: bold;
-    margin-top: 4px;
+    cursor: pointer;
+    transition: 0.3s;
   }
+  .navbar button:hover { background: #e0e7ff; }
   
-  .actions button {
-    margin-left: 5px;
+  /* CONTAINER & SECTION */
+  .container { max-width: 1100px; margin: auto; padding: 20px; }
+  .section { margin-bottom: 40px; }
+  .section-title { margin-bottom: 12px; font-size: 22px; }
+  
+  /* PRODUCT GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+    gap: 15px;
   }
+  .product {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .product h3 { margin:0; }
+  .price { font-size: 14px; color: #555; margin-top:6px;}
+  .stock { font-weight:bold; margin-top:6px;}
+  .actions { display:flex; gap:10px; margin-top:12px;}
+  .actions button { flex:1; padding:10px; font-size:18px; border:none; border-radius:10px; color:white; cursor:pointer; }
+  .plus { background: var(--blue); }
+  .minus { background: var(--red); }
+  .delete { background: #111; color:white; padding:8px; border:none; border-radius:10px; cursor:pointer; font-size:14px; margin-top:8px; }
   
-  .plus { background: var(--main); }
-  .minus { background: #f59e0b; }
-  .delete { background: var(--red); }
+  /* ADD FORM */
+  .add-form {
+    background: var(--card);
+    padding:20px;
+    border-radius:16px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap:10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+  .add-form input { padding:12px; border-radius:10px; border:1px solid #ccc; font-size:15px; }
+  .add-form button { background: var(--green); border:none; border-radius:10px; color:white; font-size:16px; cursor:pointer; }
+  
+  /* REPORT CARD */
+  .report-card {
+    background: var(--card);
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  }
+  .report-item { display:flex; justify-content:space-between; margin:6px 0; }
+  
+  /* SMOOTH SCROLL */
+  html { scroll-behavior: smooth; }
   

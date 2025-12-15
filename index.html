@@ -3,35 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sarpo Home Ombor</title>
-
-  <!-- CSS ulash -->
+  <title>Sarpo Home — Dashboard</title>
   <link rel="stylesheet" href="./main.css">
 </head>
-
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
-    <img src="logo.png" alt="Sarpo Home">
-  </header>
+<header class="header">
+  <h1>Sarpo Home</h1>
+  <span>Savdo boshqaruv paneli</span>
+  <nav class="navbar">
+    <button onclick="scrollToSection('productsSection')">📦 Maxsulotlar</button>
+    <button onclick="scrollToSection('reportSection')">🧾 Hisobot</button>
+    <button onclick="scrollToSection('addSection')">➕ Yangi mahsulot</button>
+  </nav>
+</header>
 
-  <div class="container">
+<main class="container">
 
-    <!-- MAHSULOT QO‘SHISH -->
-    <div class="card">
-      <input id="name" placeholder="Mahsulot nomi">
-      <input id="price" type="number" placeholder="Narxi (so‘m)">
-      <input id="count" type="number" placeholder="Soni">
-      <button class="add-btn" onclick="addProduct()">➕ Mahsulot qo‘shish</button>
+  <!-- MAHSULOTLAR -->
+  <section id="productsSection" class="section">
+    <h2 class="section-title">📦 Mahsulotlar</h2>
+    <div id="products" class="product-grid"></div>
+  </section>
+
+  <!-- HISOBOT -->
+  <section id="reportSection" class="section">
+    <h2 class="section-title">🧾 Bugungi hisobot</h2>
+    <div class="report-card">
+      <div id="reportList"></div>
+      <hr>
+      <p>Jami sotilgan: <b id="totalSoldBottom">0</b></p>
+      <p>Umumiy tushum: <b id="totalMoneyBottom">0</b> so‘m</p>
     </div>
+  </section>
 
-    <!-- MAHSULOTLAR RO‘YXATI -->
-    <div id="list"></div>
+  <!-- YANGI MAHSULOT -->
+  <section id="addSection" class="section">
+    <h2 class="section-title">➕ Yangi mahsulot qo‘shish</h2>
+    <div class="add-form">
+      <input id="name" placeholder="Mahsulot nomi">
+      <input id="price" type="number" placeholder="Narxi">
+      <input id="stock" type="number" placeholder="Soni">
+      <button onclick="addProduct()">Qo‘shish</button>
+    </div>
+  </section>
 
-  </div>
+</main>
 
-  <!-- JS ulash -->
-  <script src="./app.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>
