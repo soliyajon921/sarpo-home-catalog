@@ -1,55 +1,47 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sarpo Home — Dashboard</title>
-  <link rel="stylesheet" href="./main.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do‘kon Hisoboti</title>
+    <link rel="stylesheet" href="./main.css">
 </head>
 <body>
+    <header>
+        <h1>Do‘kon Hisoboti</h1>
+    </header>
 
-<header class="header">
-  <h1>Sarpo Home</h1>
-  <span>Savdo boshqaruv paneli</span>
-  <nav class="navbar">
-    <button onclick="scrollToSection('productsSection')">📦 Maxsulotlar</button>
-    <button onclick="scrollToSection('reportSection')">🧾 Hisobot</button>
-    <button onclick="scrollToSection('addSection')">➕ Yangi mahsulot</button>
-  </nav>
-</header>
+    <!-- Mahsulot qo‘shish bo‘limi -->
+    <section id="add-product">
+        <h2>Yangi mahsulot qo‘shish</h2>
+        <input type="text" id="product-name" placeholder="Mahsulot nomi">
+        <input type="number" id="product-price" placeholder="Narxi">
+        <input type="number" id="product-quantity" placeholder="Miqdori">
+        <button id="add-btn">Qo‘shish</button>
+    </section>
 
-<main class="container">
+    <!-- Mahsulotlar ro‘yxati -->
+    <section id="product-list">
+        <h2>Mahsulotlar</h2>
+        <div id="cards-container">
+            <!-- Mahsulot kartalari shu yerda paydo bo‘ladi -->
+        </div>
+    </section>
 
-  <!-- MAHSULOTLAR -->
-  <section id="productsSection" class="section">
-    <h2 class="section-title">📦 Mahsulotlar</h2>
-    <div id="products" class="product-grid"></div>
-  </section>
+    <!-- Hisobotlar bo‘limi -->
+    <section id="reports">
+        <h2>Hisobotlar</h2>
+        <div id="daily-report">
+            <!-- Kunlik hisobot shu yerda paydo bo‘ladi -->
+        </div>
+        <div id="report-history">
+            <h3>Hisobotlar tarixi</h3>
+            <ul id="history-list">
+                <!-- Oldingi kunlar hisobotlari -->
+            </ul>
+        </div>
+    </section>
 
-  <!-- HISOBOT -->
-  <section id="reportSection" class="section">
-    <h2 class="section-title">🧾 Bugungi hisobot</h2>
-    <div class="report-card">
-      <div id="reportList"></div>
-      <hr>
-      <p>Jami sotilgan: <b id="totalSoldBottom">0</b></p>
-      <p>Umumiy tushum: <b id="totalMoneyBottom">0</b> so‘m</p>
-    </div>
-  </section>
-
-  <!-- YANGI MAHSULOT -->
-  <section id="addSection" class="section">
-    <h2 class="section-title">➕ Yangi mahsulot qo‘shish</h2>
-    <div class="add-form">
-      <input id="name" placeholder="Mahsulot nomi">
-      <input id="price" type="number" placeholder="Narxi">
-      <input id="stock" type="number" placeholder="Soni">
-      <button onclick="addProduct()">Qo‘shish</button>
-    </div>
-  </section>
-
-</main>
-
-<script src="./app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

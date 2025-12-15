@@ -1,93 +1,175 @@
-function getToday(){ return new Date().toISOString().split("T")[0]; }
+// ===============================
+// 1. Mahsulotlar va hisobotlar
+// ===============================
+let products = [];
+let reportHistory = JSON.parse(localStorage.getItem('reportHistory')) || [];
 
-let today = getToday();
-let products = JSON.parse(localStorage.getItem("products")) || [];
-let dailyReport = JSON.parse(localStorage.getItem("dailyReport")) || { date:today, sales:{}, totalSold:0, totalMoney:0 };
-let history = JSON.parse(localStorage.getItem("history")) || [];
+// ===============================
+// 2. DOM elementlarini olish
+// ===============================
+const productNameInput = document.getElementById('product-name');
+const productPriceInput = document.getElementById('product-price');
+const productQuantityInput = document.getElementById('product-quantity');
+const addBtn = document.getElementById('add-btn');
+const cardsContainer = document.getElementById('cards-container');
+const dailyReportDiv = document.getElementById('daily-report');
+const historyList = document.getElementById('history-list');
 
-/* YANGI KUN TEKSHIRUV */
-if(dailyReport.date !== today){
-  history.push(dailyReport);
-  dailyReport = { date:today, sales:{}, totalSold:0, totalMoney:0 };
-  localStorage.setItem("history", JSON.stringify(history));
-  localStorage.setItem("dailyReport", JSON.stringify(dailyReport));
+// ===============================
+// 3. Sahifa yuklanganda mahsulotlarni va kunni tekshirish
+// ===============================
+window.addEventListener('load', () => {
+    // LocalStorage dan mahsulotlarni olish
+    const savedProducts = JSON.parse(localStorage.getItem('products'));
+    if(savedProducts) products = savedProducts;
+
+    // Bugungi sana
+    const today = new Date().toLocaleDateString();
+    const lastReport = reportHistory[reportHistory.length - 1];
+
+    // Agar oxirgi hisobot bugungi kun bilan mos kelmasa, eski kun arxivga tushadi
+    if(lastReport && lastReport.date !== today){
+        reportHistory.push({
+            date: lastReport.date,
+            products: lastReport.products.filter(p => p.sold > 0).map(p => ({ name: p.name, sold: p.sold, price: p.price })),
+            totalSold: lastReport.products.reduce((sum, p) => sum + p.sold, 0),
+            totalIncome: lastReport.products.reduce((sum, p) => sum + p.sold * p.price, 0)
+        });
+        // Bugungi kun uchun sotilganlar 0 ga reset qilinadi
+        products.forEach(p => p.sold = 0);
+        saveProducts();
+    }
+
+    renderProducts();
+    updateReport();
+});
+
+// ===============================
+// 4. Mahsulot qo‘shish
+// ===============================
+addBtn.addEventListener('click', () => {
+    const name = productNameInput.value.trim();
+    const price = parseFloat(productPriceInput.value);
+    const quantity = parseInt(productQuantityInput.value);
+
+    if(name && !isNaN(price) && !isNaN(quantity) && quantity > 0){
+        const product = { id: Date.now(), name, price, quantity, sold: 0 };
+        products.push(product);
+        saveProducts();
+        renderProducts();
+        clearInputs();
+        updateReport();
+    }
+});
+
+function clearInputs(){
+    productNameInput.value = '';
+    productPriceInput.value = '';
+    productQuantityInput.value = '';
 }
 
-/* SCROLL FUNCTION */
-function scrollToSection(id){
-  document.getElementById(id).scrollIntoView({behavior:'smooth'});
-}
-
-/* MAHSULOT QO‘SHISH */
-function addProduct(){
-  const name=document.getElementById("name").value.trim();
-  const price=Number(document.getElementById("price").value);
-  const stock=Number(document.getElementById("stock").value);
-  if(!name||!price||!stock) return alert("Hamma joyni to‘ldiring");
-  if(products.find(p=>p.name===name)) return alert("Bu mahsulot allaqachon mavjud");
-  products.push({name,price,stock});
-  localStorage.setItem("products",JSON.stringify(products));
-  document.getElementById("name").value="";
-  document.getElementById("price").value="";
-  document.getElementById("stock").value="";
-  renderProducts();
-}
-
-/* MAHSULOTLARNI CHIQARISH */
+// ===============================
+// 5. Mahsulotlarni render qilish
+// ===============================
 function renderProducts(){
-  const box=document.getElementById("products");
-  box.innerHTML="";
-  products.forEach((p,i)=>{
-    box.innerHTML+=`
-      <div class="product">
-        <div>
-          <h3>${p.name}</h3>
-          <div class="price">💰 ${p.price} so‘m</div>
-          <div class="stock">📦 Omborda: ${p.stock}</div>
-        </div>
-        <div class="actions">
-          <button class="plus" onclick="addStock(${i})">+</button>
-          <button class="minus" onclick="sell(${i})" ${p.stock===0?"disabled":""}>−</button>
-        </div>
-        ${p.stock===0?`<button class="delete" onclick="deleteProduct(${i})">❌ Mahsulotni o‘chirish</button>`:""}
-      </div>`;
-  });
-  renderReport();
+    cardsContainer.innerHTML = '';
+    products.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+            <h3>${product.name}</h3>
+            <p>Narxi: ${product.price} so'm</p>
+            <p>Miqdori: <span class="quantity">${product.quantity}</span></p>
+            <p>Sotilgan: <span class="sold">${product.sold}</span></p>
+            <div class="controls">
+                <button class="plus">+</button>
+                <button class="minus">-</button>
+                <button class="delete">O'chirish</button>
+            </div>
+        `;
+        cardsContainer.appendChild(card);
+
+        // + tugma
+        card.querySelector('.plus').addEventListener('click', () => {
+            if(product.quantity > 0){
+                product.quantity -= 1;
+                product.sold += 1;
+                saveProducts();
+                renderProducts();
+                updateReport();
+            }
+        });
+
+        // - tugma
+        card.querySelector('.minus').addEventListener('click', () => {
+            if(product.sold > 0){
+                product.quantity += 1;
+                product.sold -= 1;
+                saveProducts();
+                renderProducts();
+                updateReport();
+            }
+        });
+
+        // O'chirish tugmasi
+        card.querySelector('.delete').addEventListener('click', () => {
+            products = products.filter(p => p.id !== product.id);
+            saveProducts();
+            renderProducts();
+            updateReport();
+        });
+    });
 }
 
-/* OMBORGA QO‘SHISH */
-function addStock(i){ products[i].stock++; localStorage.setItem("products",JSON.stringify(products)); renderProducts(); }
-
-/* SOTISH */
-function sell(i){
-  if(products[i].stock===0) return;
-  products[i].stock--;
-  const name=products[i].name;
-  const price=products[i].price;
-  if(!dailyReport.sales[name]) dailyReport.sales[name]={qty:0,price};
-  dailyReport.sales[name].qty++;
-  dailyReport.totalSold++;
-  dailyReport.totalMoney+=price;
-  localStorage.setItem("products",JSON.stringify(products));
-  localStorage.setItem("dailyReport",JSON.stringify(dailyReport));
-  renderProducts();
+// ===============================
+// 6. Mahsulotlarni localStorage ga saqlash
+// ===============================
+function saveProducts(){
+    localStorage.setItem('products', JSON.stringify(products));
 }
 
-/* DELETE */
-function deleteProduct(i){ if(!confirm("Bu mahsulotni butunlay o‘chirmoqchimisiz?")) return; products.splice(i,1); localStorage.setItem("products",JSON.stringify(products)); renderProducts(); }
+// ===============================
+// 7. Hisobotni yangilash va arxivlash
+// ===============================
+function updateReport(){
+    const today = new Date().toLocaleDateString();
 
-/* HISOBOT */
-function renderReport(){
-  const list=document.getElementById("reportList");
-  list.innerHTML="";
-  for(let name in dailyReport.sales){
-    const s=dailyReport.sales[name];
-    list.innerHTML+=`<div class="report-item"><span>${name} (${s.qty} ta)</span><b>${s.qty*s.price} so‘m</b></div>`;
-  }
-  document.getElementById("totalSoldBottom").innerText=dailyReport.totalSold;
-  document.getElementById("totalMoneyBottom").innerText=dailyReport.totalMoney;
+    // Kunlik hisobot yaratish
+    let totalSold = 0;
+    let totalIncome = 0;
+    let reportHtml = `<h3>Bugungi hisobot (${today})</h3><ul>`;
+    products.forEach(p => {
+        if(p.sold > 0){
+            reportHtml += `<li>${p.name}: ${p.sold} ta sotildi</li>`;
+            totalSold += p.sold;
+            totalIncome += p.sold * p.price;
+        }
+    });
+    reportHtml += `</ul><p>Jami sotilgan: ${totalSold} ta</p>`;
+    reportHtml += `<p>Jami daromad: ${totalIncome} so'm</p>`;
+    dailyReportDiv.innerHTML = reportHtml;
+
+    // Bugungi hisobotni reportHistory ga qo'shish yoki yangilash
+    const todayReportIndex = reportHistory.findIndex(r => r.date === today);
+    if(todayReportIndex >= 0){
+        reportHistory[todayReportIndex] = { date: today, products: JSON.parse(JSON.stringify(products)), totalSold, totalIncome };
+    } else {
+        reportHistory.push({ date: today, products: JSON.parse(JSON.stringify(products)), totalSold, totalIncome });
+    }
+
+    localStorage.setItem('reportHistory', JSON.stringify(reportHistory));
+    renderHistory();
 }
 
-/* INITIAL RENDER */
-renderProducts();
-renderReport();
+// ===============================
+// 8. Hisobotlar tarixini render qilish
+// ===============================
+function renderHistory(){
+    historyList.innerHTML = '';
+    reportHistory.forEach(r => {
+        const li = document.createElement('li');
+        let prodList = r.products.map(p => `${p.name} (${p.sold} ta)`).join(', ');
+        li.textContent = `${r.date} - ${r.totalSold} ta mahsulot: ${prodList} - jami: ${r.totalIncome} so'm`;
+        historyList.appendChild(li);
+    });
+}

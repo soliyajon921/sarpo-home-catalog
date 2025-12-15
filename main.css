@@ -1,93 +1,170 @@
-:root {
-    --blue: #2563eb;
-    --green: #16a34a;
-    --red: #dc2626;
-    --bg: #f8fafc;
-    --card: #ffffff;
-  }
-  
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, Arial; background: var(--bg); color: #111; }
-  
-  /* HEADER */
-  .header {
-    background: var(--blue);
-    color: white;
-    padding: 20px;
+/* =======================
+   Umumiy body
+======================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 0 20px;
+}
+
+/* =======================
+   Header
+======================= */
+header {
     text-align: center;
-  }
-  .header span { font-size: 14px; display:block; margin-top:4px; }
-  
-  /* NAVBAR */
-  .navbar {
-    margin-top: 15px;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-  }
-  .navbar button {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 12px;
-    background: white;
-    color: var(--blue);
+    background: linear-gradient(90deg, #00bfa5, #00acc1);
+    color: white;
+    padding: 30px 0;
+    font-size: 2em;
     font-weight: bold;
+    margin-bottom: 20px;
+    border-radius: 0 0 20px 20px;
+}
+
+/* =======================
+   Bo‘lim sarlavhalari
+======================= */
+section h2 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* =======================
+   Mahsulot qo‘shish bo‘limi
+======================= */
+#add-product {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+#add-product input {
+    padding: 10px;
+    margin: 5px 5px 5px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 150px;
+}
+
+#add-product button {
+    padding: 10px 15px;
+    background-color: #00bfa5;
+    color: white;
+    border: none;
+    border-radius: 10px;
     cursor: pointer;
-    transition: 0.3s;
-  }
-  .navbar button:hover { background: #e0e7ff; }
-  
-  /* CONTAINER & SECTION */
-  .container { max-width: 1100px; margin: auto; padding: 20px; }
-  .section { margin-bottom: 40px; }
-  .section-title { margin-bottom: 12px; font-size: 22px; }
-  
-  /* PRODUCT GRID */
-  .product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
-    gap: 15px;
-  }
-  .product {
-    background: var(--card);
-    padding: 15px;
-    border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+#add-product button:hover {
+    background-color: #00796b;
+}
+
+/* =======================
+   Mahsulot kartalari
+======================= */
+#cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.product-card {
+    background: linear-gradient(145deg, #e0f7fa, #ffffff);
+    border-radius: 15px;
+    padding: 20px;
+    width: 220px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-  }
-  .product h3 { margin:0; }
-  .price { font-size: 14px; color: #555; margin-top:6px;}
-  .stock { font-weight:bold; margin-top:6px;}
-  .actions { display:flex; gap:10px; margin-top:12px;}
-  .actions button { flex:1; padding:10px; font-size:18px; border:none; border-radius:10px; color:white; cursor:pointer; }
-  .plus { background: var(--blue); }
-  .minus { background: var(--red); }
-  .delete { background: #111; color:white; padding:8px; border:none; border-radius:10px; cursor:pointer; font-size:14px; margin-top:8px; }
-  
-  /* ADD FORM */
-  .add-form {
-    background: var(--card);
-    padding:20px;
-    border-radius:16px;
-    display:grid;
-    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-    gap:10px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-  }
-  .add-form input { padding:12px; border-radius:10px; border:1px solid #ccc; font-size:15px; }
-  .add-form button { background: var(--green); border:none; border-radius:10px; color:white; font-size:16px; cursor:pointer; }
-  
-  /* REPORT CARD */
-  .report-card {
-    background: var(--card);
-    padding:20px;
-    border-radius:16px;
-    box-shadow:0 6px 18px rgba(0,0,0,0.06);
-  }
-  .report-item { display:flex; justify-content:space-between; margin:6px 0; }
-  
-  /* SMOOTH SCROLL */
-  html { scroll-behavior: smooth; }
-  
+    align-items: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.product-card h3 {
+    margin: 0 0 10px 0;
+    text-align: center;
+}
+
+.product-card p {
+    margin: 5px 0;
+    text-align: center;
+}
+
+.product-card .controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.product-card button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background-color: #00bfa5;
+    color: white;
+    font-weight: bold;
+    flex: 1 0 30%;
+    min-width: 40px;
+    transition: background 0.3s;
+}
+
+.product-card button:hover {
+    background-color: #00796b;
+}
+
+/* =======================
+   Hisobot bo‘limi
+======================= */
+#daily-report, #history-list {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* =======================
+   Responsive dizayn
+======================= */
+@media (max-width: 768px) {
+    #cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product-card {
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    #add-product input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    #add-product button {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .product-card .controls {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
